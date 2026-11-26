@@ -1,0 +1,15 @@
+# Backend + simulador + testes + ML (Python 3.10 a 3.12)
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+httpx==0.28.1
+pytest==8.3.4
+# Ponte USB (backend/serial_bridge.py): lê o ESP32 pelo cabo
+pyserial==3.5
+# Módulo de ML experimental e scripts de análise
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+matplotlib==3.9.3

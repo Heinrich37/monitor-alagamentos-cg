@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de nível · Córrego Segredo (bancada)</title>
+<link rel="stylesheet" href="/static/explicar.css">
+</head>
+<body data-level="sem_dados">
+
+<section class="hero" aria-labelledby="advice-title">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Monitor de nível</span>
+      <span class="brand-sub" id="site-name">bancada · referência: Córrego Segredo, Campo Grande/MS</span>
+    </div>
+    <div class="topbar-right">
+      <span id="mode-badge" class="plaque plaque-none">sem dados</span>
+      <a class="plaque plaque-link" href="/">Painel completo</a>
+    </div>
+  </header>
+
+  <div class="hero-main">
+    <div class="hero-text" id="advice" aria-live="polite">
+      <h1 class="state-word" id="advice-title">Aguardando leituras</h1>
+      <p class="advice-msg" id="advice-msg">Ligue o ESP32 no cabo USB ou rode o simulador.</p>
+      <p class="advice-action" id="advice-action"></p>
+      <div class="advice-basis" id="advice-basis"></div>
+      <p class="hero-lede">Um sensor de ultrassom fica acima da água e mede a distância até ela a cada 5 segundos.
+        Embaixo, as ondas mostram o nível de agora.</p>
+    </div>
+    <div class="level-read" aria-live="polite">
+      <span class="level-num nolevel" id="hero-level">sem medida</span><span class="level-unit">cm de água</span>
+      <span class="level-note" id="hero-note"></span>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="sea" id="sea" aria-hidden="true"><div class="sea-surface"></div>
+      <div class="bubbles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="cone" id="cone" aria-hidden="true"></div>
+    <div class="measure" id="measure" aria-hidden="true"><span id="measure-label">--</span></div>
+    <div class="surface-tag" id="surface-tag" aria-hidden="true"><b id="surface-cm">--</b><small>nível da água</small></div>
+    <div class="countdown" id="countdown" hidden><b id="countdown-s">--</b><small>até o alerta</small></div>
+    <div class="band band-alert" id="band-alert" aria-hidden="true"><span>alerta 12 cm</span></div>
+    <div class="band band-attn" id="band-attn" aria-hidden="true"><span>atenção 8 cm</span></div>
+    <div class="ruler" id="ruler" aria-hidden="true"></div>
+    <div class="sensor" id="sensor" title="Sensor HC-SR04: a cada leitura manda 5 pulsos de ultrassom até a água">
+      <span class="eye"></span><span class="eye"></span><b>HC-SR04</b>
+    </div>
+    <div class="probe" id="probe" aria-hidden="true"><span id="probe-label"></span></div>
+    <p class="stage-hint" id="stage-hint">a cada leitura, o sensor manda 5 pulsos até a água · passe o mouse para medir a altura</p>
+  </div>
+</section>
+
+<main>
+  <section class="path" aria-label="Como a leitura vira aviso">
+    <h2 class="section-title">Do sensor ao aviso, passo a passo</h2>
+    <ol class="slabs" id="flow">
+      <li class="slab" id="st-sensor"><span class="slab-n">1</span><h3>Sensor mede</h3>
+        <p class="slab-v" id="v-sensor">--</p><p class="slab-e" id="e-sensor"></p></li>
+      <li class="slab" id="st-level"><span class="slab-n">2</span><h3>Vira nível de água</h3>
+        <p class="slab-v" id="v-level">--</p><p class="slab-e" id="e-level"></p></li>
+      <li class="slab" id="st-rule"><span class="slab-n">3</span><h3>Limites fixos</h3>
+        <p class="slab-v" id="v-rule">--</p><p class="slab-e" id="e-rule"></p></li>
+      <li class="slab" id="st-trend"><span class="slab-n">4</span><h3>Tendência</h3>
+        <p class="slab-v" id="v-trend">--</p><p class="slab-e" id="e-trend"></p></li>
+      <li class="slab slab-ia" id="st-ia"><span class="slab-n">5</span><h3>Previsão <span class="tag tag-ia">IA</span></h3>
+        <p class="slab-v" id="v-ia">--</p><p class="slab-e" id="e-ia"></p></li>
+      <li class="slab" id="st-warn"><span class="slab-n">6</span><h3>Aviso às pessoas</h3>
+        <div class="leds" aria-hidden="true"><span class="led g" id="led-g"></span><span class="led y" id="led-y"></span><span class="led r" id="led-r"></span></div>
+        <p class="slab-e" id="e-warn"></p></li>
+    </ol>
+  </section>
+
+  <section class="block block-wide tryit" aria-labelledby="try-title">
+    <div class="try-head">
+      <h2 class="section-title" id="try-title">Experimente a IA</h2>
+      <span class="plaque-try">simulação na tela · não é leitura real</span>
+    </div>
+    <p class="block-intro">Mexa nos controles e veja o que a mesma IA do ESP32 diria: com a água nesta altura e subindo
+      nesta velocidade, qual a chance de chegar ao alerta nos próximos 30 segundos?</p>
+    <div class="try-grid">
+      <div class="try-controls">
+        <label class="try-field" for="try-level">
+          <span>Nível da água agora</span><output id="try-level-out">6,0 cm</output>
+          <input type="range" id="try-level" min="0" max="18" step="0.1" value="6">
+        </label>
+        <label class="try-field" for="try-rate">
+          <span>Velocidade da subida</span><output id="try-rate-out">+4,0 cm/min</output>
+          <input type="range" id="try-rate" min="-6" max="16" step="0.1" value="4">
+        </label>
+        <div class="try-presets" role="group" aria-label="Exemplos prontos">
+          <button type="button" data-l="3" data-r="0.2">Calmo</button>
+          <button type="button" data-l="7" data-r="2">Subindo devagar</button>
+          <button type="button" data-l="8" data-r="9">Enxurrada</button>
+          <button type="button" data-l="10" data-r="-3">Baixando</button>
+        </div>
+      </div>
+      <div class="try-result" aria-live="polite">
+        <div class="try-chance"><span id="try-chance">--</span><small>de chance de alerta em 30 s</small></div>
+        <div class="try-meter" aria-hidden="true"><div class="try-fill" id="try-fill"></div><div class="try-thr" id="try-thr"></div></div>
+        <p class="try-verdict" id="try-verdict">--</p>
+        <p class="try-why" id="try-why"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="block">
+      <h2 class="section-title">O que o sensor viu agora</h2>
+      <p class="block-intro">Cada leitura são 5 pulsos de ultrassom. O sistema usa a medida do meio, que ignora um eco errado.
+        Pouco eco ou medidas muito diferentes viram FALHA, nunca nível zero.</p>
+      <p class="meta" id="conn"></p>
+      <div id="pings" class="pings"><p class="meta">aguardando a primeira leitura do ESP32...</p></div>
+      <p id="pings-verdict" class="verdict"></p>
+    </div>
+    <div class="block">
+      <h2 class="section-title">Por que a IA disse isso</h2>
+      <p class="block-intro">Cada barra mostra quanto aquele dado puxou a previsão:
+        <b class="up">vermelho</b> aumenta a chance de alerta, <b class="down">verde</b> diminui.</p>
+      <div id="why" class="why"><p class="meta">Sem previsão agora: o sensor está em falha, a água já está no alerta ou ainda faltam leituras.</p></div>
+    </div>
+  </section>
+
+  <section class="block block-wide">
+    <div class="block-head">
+      <h2 class="section-title">Linha d'água</h2>
+      <span class="legend"><span class="lg-line"></span> nível <span class="lg-pre"></span> a IA previu o alerta
+        <span class="lg-band lg-y"></span> atenção <span class="lg-band lg-r"></span> alerta <span class="lg-gap"></span> sem medida (falha)</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="chart" width="1100" height="300" role="img" aria-label="Gráfico do nível da água nas últimas leituras"></canvas>
+      <div class="chart-tip" id="chart-tip" hidden></div>
+      <div class="chart-dot" id="chart-dot" hidden></div>
+    </div>
+    <p class="meta">Passe o mouse sobre a linha para ver cada leitura.</p>
+    <p id="lead-now" class="lead-now"></p>
+  </section>
+
+  <section class="pair">
+    <div class="block">
+      <h2 class="section-title">A mensagem que chega às pessoas</h2>
+      <p class="block-intro">Quando a situação muda, o sistema escreve um aviso curto, sem números técnicos, que pode ir
+        para um grupo de moradores no Telegram.</p>
+      <div class="phone" aria-label="Exemplo da mensagem">
+        <div class="phone-head"><span class="phone-avatar" aria-hidden="true"></span>
+          <div><b>Alerta do córrego</b><small id="phone-sub">grupo de moradores</small></div></div>
+        <div class="phone-body" id="phone-body"><div class="bubble bubble-empty">Nenhum aviso ainda. A mensagem aparece aqui quando a situação mudar.</div></div>
+      </div>
+      <div class="phone-foot"><span id="notify-status" class="meta"></span>
+        <button id="notify-test" type="button" hidden>Enviar mensagem de teste</button></div>
+    </div>
+    <div class="block">
+      <h2 class="section-title">Quantos segundos antes</h2>
+      <p class="block-intro">Em cada ensaio, quanto tempo antes de a água chegar ao alerta cada método avisou.
+        Um alarme comum só avisa na hora (0 s).</p>
+      <ul id="lead-list" class="leads"><li class="meta">Nenhum ensaio ainda.</li></ul>
+      <p class="meta lead-key">"—" quer dizer que aquele método não rodou no ensaio (por exemplo, no simulador não existe ESP32).</p>
+      <h3 class="sub-title">Como a IA funciona</h3>
+      <p class="plain">Ela olha as últimas leituras (o nível, quanto falta para o alerta, a velocidade da subida e se o sensor
+        está estável) e calcula a chance de a água chegar ao alerta nos próximos 30 segundos. Aprendeu esse cálculo com
+        ensaios anteriores e roda dentro do próprio ESP32, então avisa mesmo sem internet.</p>
+      <p id="model-card" class="model-card"></p>
+    </div>
+  </section>
+
+  <details class="block block-wide tech">
+    <summary>Detalhes técnicos <span class="meta">monitor serial do ESP32 e histórico de avisos</span></summary>
+    <div class="pair pair-inner">
+      <div>
+        <div class="block-head"><h3 class="sub-title">Monitor serial do ESP32</h3><span class="meta" id="serial-age"></span></div>
+        <pre id="serial" class="serial" tabindex="0">Sem mensagens. Ligue a ponte USB (o iniciar.bat já faz isso) com o ESP32 no cabo.</pre>
+      </div>
+      <div>
+        <h3 class="sub-title">Histórico de avisos</h3>
+        <ul id="notify-list" class="notify-list"></ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="seam" aria-hidden="true"></div>
+<footer class="foot">Protótipo acadêmico de bancada, com o Córrego Segredo como referência. Os limites de atenção e alerta são
+  regras fixas. A previsão é experimental: só vale como resultado depois de treinada e avaliada com ensaios reais.
+  Não substitui a Defesa Civil nem os sistemas oficiais de alerta.</footer>
+<script src="/static/explicar.js"></script>
+</body>
+</html>

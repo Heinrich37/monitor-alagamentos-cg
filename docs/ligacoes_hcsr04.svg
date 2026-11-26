@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold">Ligações: ESP32 DevKit 30 pinos + HC-SR04 + 3 LEDs (montar com USB DESCONECTADO)</text>
+  <text x="20" y="48" font-size="12" fill="#444">Esquema elétrico: a ordem dos pinos no desenho não é a ordem física. Use os nomes impressos na placa. Fios que se cruzam sem ponto não se tocam.</text>
+
+  <!-- trilhos -->
+  <line x1="40" y1="500" x2="930" y2="500" stroke="#d2342c" stroke-width="4"/>
+  <text x="390" y="522" font-size="13" fill="#d2342c" font-weight="bold">trilho + (5 V do VIN): SÓ o Vcc do HC-SR04 vai aqui</text>
+  <line x1="40" y1="550" x2="930" y2="550" stroke="#1f4fd1" stroke-width="4"/>
+  <text x="390" y="574" font-size="13" fill="#1f4fd1" font-weight="bold">trilho − (GND comum)</text>
+
+  <!-- ESP32 -->
+  <rect x="360" y="70" width="240" height="370" rx="10" fill="#e8eef7" stroke="#1d2430" stroke-width="2"/>
+  <text x="480" y="98" text-anchor="middle" font-weight="bold">ESP32 DevKit</text>
+  <text x="480" y="115" text-anchor="middle" font-size="11">ESP32-WROOM-32, 30 pinos</text>
+  <g font-size="13">
+    <text x="372" y="154">D25</text><circle cx="360" cy="150" r="4" fill="#1e9e4a"/>
+    <text x="372" y="194">D26</text><circle cx="360" cy="190" r="4" fill="#d9a400"/>
+    <text x="372" y="234">D27</text><circle cx="360" cy="230" r="4" fill="#d2342c"/>
+    <text x="372" y="354">GND</text><circle cx="360" cy="350" r="4" fill="#000"/>
+    <text x="372" y="394">VIN (5 V do USB)</text><circle cx="360" cy="390" r="4" fill="#d2342c"/>
+    <text x="588" y="244" text-anchor="end">D18 → Trig</text><circle cx="600" cy="240" r="4" fill="#7a3fc4"/>
+    <text x="588" y="294" text-anchor="end">D19 ← Echo (3,3 V)</text><circle cx="600" cy="290" r="4" fill="#0a8f8f"/>
+    <text x="480" y="425" text-anchor="middle" font-size="12">USB → notebook</text>
+  </g>
+  <!-- VIN e GND do ESP32 -->
+  <path d="M360 390 L330 390 L330 500" fill="none" stroke="#d2342c" stroke-width="2.5"/>
+  <circle cx="330" cy="500" r="5" fill="#d2342c"/>
+  <path d="M360 350 L310 350 L310 550" fill="none" stroke="#000" stroke-width="2.5"/>
+  <circle cx="310" cy="550" r="5" fill="#000"/>
+
+  <!-- LEDs -->
+  <g stroke-width="2.5" fill="none">
+    <!-- verde -->
+    <path d="M360 150 L290 150" stroke="#1e9e4a"/>
+    <rect x="230" y="142" width="60" height="16" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+    <path d="M230 150 L200 150" stroke="#1e9e4a"/>
+    <polygon points="200,140 200,160 180,150" fill="#1e9e4a" stroke="#1e9e4a"/>
+    <line x1="178" y1="139" x2="178" y2="161" stroke="#1e9e4a"/>
+    <path d="M178 150 L80 150" stroke="#000"/>
+    <!-- amarelo -->
+    <path d="M360 190 L290 190" stroke="#d9a400"/>
+    <rect x="230" y="182" width="60" height="16" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+    <path d="M230 190 L200 190" stroke="#d9a400"/>
+    <polygon points="200,180 200,200 180,190" fill="#e6c200" stroke="#d9a400"/>
+    <line x1="178" y1="179" x2="178" y2="201" stroke="#d9a400"/>
+    <path d="M178 190 L80 190" stroke="#000"/>
+    <!-- vermelho -->
+    <path d="M360 230 L290 230" stroke="#d2342c"/>
+    <rect x="230" y="222" width="60" height="16" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+    <path d="M230 230 L200 230" stroke="#d2342c"/>
+    <polygon points="200,220 200,240 180,230" fill="#d2342c" stroke="#d2342c"/>
+    <line x1="178" y1="219" x2="178" y2="241" stroke="#d2342c"/>
+    <path d="M178 230 L80 230" stroke="#000"/>
+    <!-- barramento de cátodos -->
+    <path d="M80 150 L80 550" stroke="#000"/>
+  </g>
+  <circle cx="80" cy="190" r="4" fill="#000"/><circle cx="80" cy="230" r="4" fill="#000"/><circle cx="80" cy="550" r="5" fill="#000"/>
+  <g font-size="12">
+    <text x="260" y="136" text-anchor="middle">220–330 Ω</text>
+    <text x="190" y="128" text-anchor="middle">LED</text>
+    <text x="100" y="270">cátodo (perna curta) → GND</text>
+    <text x="100" y="286">ânodo (perna longa) ← resistor ← GPIO</text>
+  </g>
+
+  <!-- HC-SR04 -->
+  <rect x="720" y="70" width="210" height="120" rx="8" fill="#e3f0fb" stroke="#1d2430" stroke-width="2"/>
+  <circle cx="770" cy="118" r="26" fill="#ccc" stroke="#555" stroke-width="2"/>
+  <circle cx="880" cy="118" r="26" fill="#ccc" stroke="#555" stroke-width="2"/>
+  <text x="825" y="95" text-anchor="middle" font-weight="bold">HC-SR04</text>
+  <text x="825" y="160" text-anchor="middle" font-size="11">face apontando para a água</text>
+  <g font-size="12" text-anchor="middle">
+    <text x="750" y="184">Vcc</text><text x="800" y="184">Trig</text><text x="850" y="184">Echo</text><text x="900" y="184">Gnd</text>
+  </g>
+  <circle cx="750" cy="190" r="4" fill="#d2342c"/><circle cx="800" cy="190" r="4" fill="#7a3fc4"/>
+  <circle cx="850" cy="190" r="4" fill="#0a8f8f"/><circle cx="900" cy="190" r="4" fill="#000"/>
+
+  <!-- Vcc -> trilho + -->
+  <path d="M750 190 L750 500" fill="none" stroke="#d2342c" stroke-width="2.5"/>
+  <circle cx="750" cy="500" r="5" fill="#d2342c"/>
+  <!-- Gnd -> trilho − -->
+  <path d="M900 190 L900 550" fill="none" stroke="#000" stroke-width="2.5"/>
+  <circle cx="900" cy="550" r="5" fill="#000"/>
+  <!-- Trig <- D18 -->
+  <path d="M600 240 L800 240 L800 190" fill="none" stroke="#7a3fc4" stroke-width="2.5"/>
+
+  <!-- Echo -> divisor -->
+  <path d="M850 190 L850 280" fill="none" stroke="#e0661a" stroke-width="2.5"/>
+  <text x="858" y="262" font-size="12" fill="#e0661a" font-weight="bold">5 V</text>
+  <rect x="842" y="280" width="16" height="45" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+  <text x="866" y="307" font-size="12">R1</text>
+  <path d="M850 325 L850 375" fill="none" stroke="#0a8f8f" stroke-width="2.5"/>
+  <circle cx="850" cy="350" r="5" fill="#0a8f8f"/>
+  <rect x="842" y="375" width="16" height="45" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+  <text x="866" y="402" font-size="12">R2</text>
+  <path d="M850 420 L850 430" fill="none" stroke="#000" stroke-width="2.5"/>
+  <rect x="842" y="430" width="16" height="45" fill="#f3e3c3" stroke="#333" stroke-width="1.5"/>
+  <text x="866" y="457" font-size="12">R3</text>
+  <path d="M850 475 L850 550" fill="none" stroke="#000" stroke-width="2.5"/>
+  <circle cx="850" cy="550" r="5" fill="#000"/>
+  <!-- ponto do meio -> D19 -->
+  <path d="M850 350 L640 350 L640 290 L600 290" fill="none" stroke="#0a8f8f" stroke-width="2.5"/>
+  <text x="660" y="342" font-size="12" fill="#0a8f8f" font-weight="bold">≈ 3,3 V</text>
+
+  <!-- nota do divisor -->
+  <rect x="620" y="380" width="200" height="88" rx="6" fill="#fff6e5" stroke="#e0661a"/>
+  <text x="630" y="400" font-size="12" font-weight="bold">Divisor de tensão</text>
+  <text x="630" y="417" font-size="11">R1 = R2 = R3, de 1 kΩ a 10 kΩ</text>
+  <text x="630" y="433" font-size="11">5 V × 2/3 ≈ 3,3 V no D19</text>
+  <text x="630" y="449" font-size="11">NUNCA ligue o Echo direto</text>
+  <text x="630" y="463" font-size="11">no ESP32</text>
+
+  <text x="20" y="605" font-size="12" fill="#444">Ordem segura: Gnd do sensor primeiro; conferir trilho + com multímetro (4,5–5,1 V) antes de ligar o ponto do meio do divisor ao D19.</text>
+</svg>

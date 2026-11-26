@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="20" y="28" font-size="18" font-weight="bold">Ligações da bancada: ESP32 DevKit + A02YYUW + 3 LEDs (montar com USB DESCONECTADO)</text>
+
+  <!-- ESP32 -->
+  <rect x="330" y="70" width="240" height="330" rx="10" fill="#e8eef7" stroke="#1d2430" stroke-width="2"/>
+  <text x="450" y="95" text-anchor="middle" font-weight="bold">ESP32 DevKit (WROOM-32)</text>
+  <text x="450" y="112" text-anchor="middle" font-size="11">use os nomes impressos na placa</text>
+  <!-- left pins -->
+  <g font-size="13">
+    <text x="345" y="150">3V3</text><circle cx="332" cy="146" r="4" fill="#d2342c"/>
+    <text x="345" y="185">GND</text><circle cx="332" cy="181" r="4" fill="#000"/>
+    <text x="345" y="220">GPIO16 (RX2)</text><circle cx="332" cy="216" r="4" fill="#fff" stroke="#000"/>
+    <text x="345" y="255">GPIO17 (TX2)</text><circle cx="332" cy="251" r="4" fill="#e6c200" stroke="#000"/>
+    <!-- right pins -->
+    <text x="555" y="150" text-anchor="end">GPIO25</text><circle cx="568" cy="146" r="4" fill="#1e9e4a"/>
+    <text x="555" y="185" text-anchor="end">GPIO26</text><circle cx="568" cy="181" r="4" fill="#d9a400"/>
+    <text x="555" y="220" text-anchor="end">GPIO27</text><circle cx="568" cy="216" r="4" fill="#d2342c"/>
+    <text x="555" y="290" text-anchor="end">GND</text><circle cx="568" cy="286" r="4" fill="#000"/>
+    <text x="450" y="385" text-anchor="middle" font-size="12">USB → notebook (alimentação + gravação + monitor serial)</text>
+  </g>
+
+  <!-- Sensor -->
+  <rect x="40" y="110" width="200" height="190" rx="10" fill="#eef7ee" stroke="#1d2430" stroke-width="2"/>
+  <text x="140" y="135" text-anchor="middle" font-weight="bold">A02YYUW</text>
+  <text x="140" y="152" text-anchor="middle" font-size="11">identifique cada fio pelo SINAL</text>
+  <g font-size="13">
+    <text x="55" y="185">VCC (vermelho)</text><circle cx="240" cy="181" r="4" fill="#d2342c"/>
+    <text x="55" y="215">GND (preto)</text><circle cx="240" cy="211" r="4" fill="#000"/>
+    <text x="55" y="245">TX (branco) saída</text><circle cx="240" cy="241" r="4" fill="#fff" stroke="#000"/>
+    <text x="55" y="275">RX (amarelo) entrada</text><circle cx="240" cy="271" r="4" fill="#e6c200" stroke="#000"/>
+  </g>
+  <!-- wires sensor -> esp -->
+  <path d="M240 181 L285 181 L285 146 L332 146" fill="none" stroke="#d2342c" stroke-width="2.5"/>
+  <path d="M240 211 L295 211 L295 181 L332 181" fill="none" stroke="#000" stroke-width="2.5"/>
+  <path d="M240 241 L305 241 L305 216 L332 216" fill="none" stroke="#777" stroke-width="2.5"/>
+  <path d="M240 271 L315 271 L315 251 L332 251" fill="none" stroke="#e6c200" stroke-width="2.5"/>
+  <text x="250" y="300" font-size="11" fill="#444">TX do sensor → RX do ESP32</text>
+  <text x="250" y="315" font-size="11" fill="#444">RX do sensor ← TX do ESP32 (opcional)</text>
+
+  <!-- LEDs -->
+  <g font-size="12">
+    <!-- green -->
+    <path d="M568 146 L620 146" stroke="#1e9e4a" stroke-width="2.5"/>
+    <rect x="620" y="140" width="50" height="12" fill="#f5deb3" stroke="#000"/><text x="645" y="134" text-anchor="middle">330 Ω</text>
+    <path d="M670 146 L700 146" stroke="#000" stroke-width="2"/>
+    <polygon points="700,136 700,156 720,146" fill="#1e9e4a" stroke="#000"/><line x1="720" y1="136" x2="720" y2="156" stroke="#000" stroke-width="2"/>
+    <text x="705" y="172" font-size="11">LED verde (NORMAL)</text>
+    <path d="M720 146 L760 146 L760 286" stroke="#000" stroke-width="2" fill="none"/>
+    <!-- yellow -->
+    <path d="M568 181 L620 181" stroke="#d9a400" stroke-width="2.5"/>
+    <rect x="620" y="175" width="50" height="12" fill="#f5deb3" stroke="#000"/>
+    <path d="M670 181 L700 181" stroke="#000" stroke-width="2"/>
+    <polygon points="700,171 700,191 720,181" fill="#d9a400" stroke="#000"/><line x1="720" y1="171" x2="720" y2="191" stroke="#000" stroke-width="2"/>
+    <text x="705" y="207" font-size="11">LED amarelo (ATENÇÃO)</text>
+    <path d="M720 181 L760 181" stroke="#000" stroke-width="2"/>
+    <!-- red -->
+    <path d="M568 216 L620 216" stroke="#d2342c" stroke-width="2.5"/>
+    <rect x="620" y="210" width="50" height="12" fill="#f5deb3" stroke="#000"/>
+    <path d="M670 216 L700 216" stroke="#000" stroke-width="2"/>
+    <polygon points="700,206 700,226 720,216" fill="#d2342c" stroke="#000"/><line x1="720" y1="206" x2="720" y2="226" stroke="#000" stroke-width="2"/>
+    <text x="705" y="242" font-size="11">LED vermelho (ALERTA)</text>
+    <path d="M720 216 L760 216" stroke="#000" stroke-width="2"/>
+    <!-- common ground -->
+    <path d="M760 286 L568 286" stroke="#000" stroke-width="2.5"/>
+    <text x="770" y="290" font-size="12">GND comum (trilho − da protoboard)</text>
+    <text x="600" y="265" font-size="11" fill="#444">GPIO → resistor → ânodo (perna longa) → cátodo (perna curta/lado chato) → GND</text>
+  </g>
+
+  <!-- notes -->
+  <g font-size="12" fill="#1d2430">
+    <text x="20" y="430">1. Monte tudo com o cabo USB desconectado. Sensor alimentado em 3V3 (nunca 5 V no GPIO).</text>
+    <text x="20" y="450">2. Todos os GND (sensor, LEDs, ESP32) no MESMO trilho negativo da protoboard.</text>
+    <text x="20" y="470">3. Antes de ligar TX(branco) ao GPIO16: medir TX→GND com o sensor alimentado: deve marcar ≈3,3 V.</text>
+    <text x="20" y="490">4. Fio amarelo (RX do sensor) é opcional: em aberto = modo processado. Se ligar, use GPIO17.</text>
+    <text x="20" y="510">5. Cores dos fios do sensor conforme wiki DFRobot (SEN0311) – confira na sua unidade.</text>
+  </g>
+</svg>

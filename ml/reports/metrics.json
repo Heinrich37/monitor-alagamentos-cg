@@ -1,0 +1,107 @@
+{
+  "model_info": {
+    "name": "logreg (alerta em 30 s)",
+    "data_kind": "demonstração com dados simulados",
+    "trained_at": "2026-11-15T20:17:25+00:00",
+    "n_train": 435,
+    "n_test": 173,
+    "trials_train": [
+      "demo_fall_00",
+      "demo_fall_01",
+      "demo_fall_02",
+      "demo_fall_03",
+      "demo_fast_rise_00",
+      "demo_fast_rise_01",
+      "demo_fast_rise_02",
+      "demo_noise_02",
+      "demo_outage_02",
+      "demo_outage_03",
+      "demo_sensor_fault_00",
+      "demo_sensor_fault_01",
+      "demo_sensor_fault_03",
+      "demo_slow_rise_00",
+      "demo_slow_rise_01",
+      "demo_slow_rise_02",
+      "demo_slow_rise_03",
+      "demo_stable_00",
+      "demo_stable_02",
+      "demo_stable_03"
+    ],
+    "trials_test": [
+      "demo_fast_rise_03",
+      "demo_noise_00",
+      "demo_noise_01",
+      "demo_noise_03",
+      "demo_outage_00",
+      "demo_outage_01",
+      "demo_sensor_fault_02",
+      "demo_stable_01"
+    ],
+    "horizon_s": 30.0,
+    "feature_names": [
+      "level_cm",
+      "margin_to_alert_cm",
+      "rate_last_cm_min",
+      "rate_window_cm_min",
+      "delta_10s_cm",
+      "delta_window_cm",
+      "valid_fraction",
+      "n_valid",
+      "gap_s"
+    ],
+    "evaluation_valid": false,
+    "reasons": [
+      "apenas dados simulados: modelo é demonstração, não validação",
+      "poucos exemplos positivos (treino=16, teste=5)"
+    ],
+    "sources": [
+      "simulated"
+    ],
+    "positives_train": 16,
+    "positives_test": 5
+  },
+  "test_trials": [
+    "demo_fast_rise_03",
+    "demo_noise_00",
+    "demo_noise_01",
+    "demo_noise_03",
+    "demo_outage_00",
+    "demo_outage_01",
+    "demo_sensor_fault_02",
+    "demo_stable_01"
+  ],
+  "model": {
+    "n": 173,
+    "positives": 5,
+    "accuracy": 0.9827,
+    "precision": 0.625,
+    "recall": 1.0,
+    "f1": 0.7692,
+    "confusion_matrix": {
+      "tn": 165,
+      "fp": 3,
+      "fn": 0,
+      "tp": 5
+    },
+    "roc_auc": 1.0
+  },
+  "simple_rule": {
+    "n": 173,
+    "positives": 5,
+    "accuracy": 0.9884,
+    "precision": 0.7143,
+    "recall": 1.0,
+    "f1": 0.8333,
+    "confusion_matrix": {
+      "tn": 166,
+      "fp": 2,
+      "fn": 0,
+      "tp": 5
+    }
+  },
+  "evaluation_valid": false,
+  "reasons": [
+    "apenas dados simulados: modelo é demonstração, não validação",
+    "poucos exemplos positivos (treino=16, teste=5)"
+  ]
+}

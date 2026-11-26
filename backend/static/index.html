@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de nível - bancada</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Monitor de nível de água <span class="sub">protótipo de bancada</span></h1>
+    <div class="muted">Córrego Segredo, Campo Grande/MS · referência territorial · sem validação em campo</div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="/explicar" style="padding:8px 14px;border:1px solid #7c3aed;border-radius:8px;text-decoration:none;color:#7c3aed;font-weight:700">Modo explicação</a>
+    <div id="mode-badge" class="badge badge-none">SEM DADOS</div>
+  </div>
+</header>
+
+<section class="toolbar">
+  <label>Dispositivo
+    <select id="device-select"></select>
+  </label>
+  <span id="server-info" class="muted"></span>
+</section>
+
+<section class="cards">
+  <div class="card"><div class="label">Estado (dispositivo)</div><div id="state-device" class="value state">--</div>
+    <div class="muted">informado pelo ESP32/simulador</div></div>
+  <div class="card"><div class="label">Estado (servidor)</div><div id="state-server" class="value state">--</div>
+    <div class="muted">regra de limiar recalculada no backend</div></div>
+  <div class="card"><div class="label">Nível atual</div><div class="value"><span id="level">--</span> cm</div>
+    <div class="muted" id="thresholds"></div></div>
+  <div class="card"><div class="label">Distância medida</div><div class="value"><span id="distance">--</span> mm</div>
+    <div class="muted" id="ref-distance"></div></div>
+  <div class="card"><div class="label">Velocidade de subida</div><div class="value"><span id="rate">--</span> cm/min</div>
+    <div class="muted" id="rate-server"></div></div>
+  <div class="card"><div class="label">Última atualização</div><div class="value small" id="last-time">--</div>
+    <div class="muted" id="age"></div></div>
+  <div class="card"><div class="label">Qualidade da leitura</div><div class="value small" id="quality">--</div>
+    <div class="muted" id="frames"></div></div>
+  <div class="card"><div class="label">Previsão experimental (ML)</div><div class="value small" id="ml">modelo indisponível</div>
+    <div class="muted" id="ml-info">demonstração; não é previsão de alagamento real</div></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Nível ao longo do tempo</h2>
+    <span class="muted">eixo x: horário de recebimento no servidor · linhas tracejadas: limiares do servidor</span>
+  </div>
+  <canvas id="chart" width="1000" height="320"></canvas>
+</section>
+
+<section class="panel two">
+  <div>
+    <h2>Ensaio</h2>
+    <div id="trial-current" class="trial-box">nenhum ensaio ativo para este dispositivo</div>
+    <form id="trial-form">
+      <input id="trial-name" placeholder="nome do ensaio (ex.: subida lenta 1)" required maxlength="120">
+      <input id="trial-scenario" placeholder="cenário (ex.: subida_lenta)" maxlength="120">
+      <select id="trial-source"><option value="real">REAL (ESP32)</option><option value="simulated">SIMULADO</option></select>
+      <button type="submit">Iniciar ensaio</button>
+      <button type="button" id="trial-end" disabled>Encerrar ensaio ativo</button>
+    </form>
+    <div class="muted">Iniciar um ensaio encerra o anterior da mesma origem. Leituras sem trial_id são associadas ao ensaio ativo da sua origem.</div>
+    <h3>Ensaios recentes</h3>
+    <table id="trials-table"><thead><tr><th>ID</th><th>Nome</th><th>Cenário</th><th>Origem</th><th>Início (UTC)</th><th>Fim</th><th>Leituras</th><th></th></tr></thead><tbody></tbody></table>
+  </div>
+  <div>
+    <h2>Exportar</h2>
+    <div class="export">
+      <button id="export-all">CSV de tudo</button>
+      <button id="export-device">CSV do dispositivo</button>
+      <button id="export-trial" disabled>CSV do ensaio ativo</button>
+    </div>
+    <h2>Últimas leituras</h2>
+    <table id="readings-table"><thead><tr><th>Recebido (UTC)</th><th>seq</th><th>dist (mm)</th><th>nível (cm)</th><th>vel (cm/min)</th><th>qualidade</th><th>disp.</th><th>serv.</th><th>origem</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<footer class="muted">Protótipo acadêmico. Estados NORMAL/ATENÇÃO/ALERTA são regras de limiar configuráveis; a previsão de ML é experimental e treinada apenas com os dados indicados no módulo <code>ml/</code>.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

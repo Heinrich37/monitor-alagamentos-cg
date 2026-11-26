@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+backend/logs/
+data/nivel.db*
+data/resultados/
+firmware/.pio/
+firmware/include/config.h
+ml/data/
+*.zip
+backend/config.local.json
+
+# arquivos locais (não vão para o repositório)
+CLAUDE.md
+.claude/
+.impeccable/
+artigo/
+*.log
+desktop.ini

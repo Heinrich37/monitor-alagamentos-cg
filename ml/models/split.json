@@ -1,0 +1,35 @@
+{
+  "train": [
+    "demo_fall_00",
+    "demo_fall_01",
+    "demo_fall_02",
+    "demo_fall_03",
+    "demo_fast_rise_00",
+    "demo_fast_rise_01",
+    "demo_fast_rise_02",
+    "demo_noise_02",
+    "demo_outage_02",
+    "demo_outage_03",
+    "demo_sensor_fault_00",
+    "demo_sensor_fault_01",
+    "demo_sensor_fault_03",
+    "demo_slow_rise_00",
+    "demo_slow_rise_01",
+    "demo_slow_rise_02",
+    "demo_slow_rise_03",
+    "demo_stable_00",
+    "demo_stable_02",
+    "demo_stable_03"
+  ],
+  "test": [
+    "demo_fast_rise_03",
+    "demo_noise_00",
+    "demo_noise_01",
+    "demo_noise_03",
+    "demo_outage_00",
+    "demo_outage_01",
+    "demo_sensor_fault_02",
+    "demo_stable_01"
+  ],
+  "dataset": "ml/data/dataset.csv"
+}

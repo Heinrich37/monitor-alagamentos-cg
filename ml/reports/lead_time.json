@@ -1,0 +1,205 @@
+{
+  "sources": [
+    "simulated"
+  ],
+  "model": "logreg (alerta em 30 s)",
+  "data_kind": "demonstração com dados simulados",
+  "summary": {
+    "ia": {
+      "trials_reached_alert": 1,
+      "warned_before_alert": 1,
+      "lead_mean_s": 40.0,
+      "lead_median_s": 40.0,
+      "lead_min_s": 40.0,
+      "trials_without_alert": 7,
+      "false_alarms": 0
+    },
+    "tendencia": {
+      "trials_reached_alert": 1,
+      "warned_before_alert": 1,
+      "lead_mean_s": 30.0,
+      "lead_median_s": 30.0,
+      "lead_min_s": 30.0,
+      "trials_without_alert": 7,
+      "false_alarms": 1
+    }
+  },
+  "trials": [
+    {
+      "reached_alert": true,
+      "t_alert": 1767455670.044,
+      "started_in_alert": false,
+      "t_start": 1767455600.029,
+      "methods": {
+        "tendencia": {
+          "warned": true,
+          "t_warn": 1767455640.007,
+          "lead_s": 30.0,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": true,
+          "t_warn": 1767455630.009,
+          "lead_s": 40.0,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_fast_rise_03",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767265600.007,
+      "methods": {
+        "tendencia": {
+          "warned": true,
+          "t_warn": 1767265610.045,
+          "lead_s": null,
+          "false_alarm": true
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_noise_00",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767335600.006,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_noise_01",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767475600.013,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_noise_03",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767285600.012,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_outage_00",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767355600.027,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_outage_01",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767415600.024,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_sensor_fault_02",
+      "source": "simulated"
+    },
+    {
+      "reached_alert": false,
+      "t_alert": null,
+      "started_in_alert": false,
+      "t_start": 1767295600.002,
+      "methods": {
+        "tendencia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        },
+        "ia": {
+          "warned": false,
+          "t_warn": null,
+          "lead_s": null,
+          "false_alarm": false
+        }
+      },
+      "trial_id": "demo_stable_01",
+      "source": "simulated"
+    }
+  ]
+}
